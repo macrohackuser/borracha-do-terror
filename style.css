@@ -1,0 +1,312 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a0a0a;
+    color: #e0e0e0;
+    font-family: 'Courier New', monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Efeitos de fundo sinistro */
+.background-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    z-index: -1;
+    animation: noise 0.2s infinite;
+}
+
+@keyframes noise {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-1%, -1%); }
+    20% { transform: translate(-1%, 1%); }
+    30% { transform: translate(1%, 1%); }
+    40% { transform: translate(1%, -1%); }
+    50% { transform: translate(-1%, -1%); }
+    60% { transform: translate(-1%, 1%); }
+    70% { transform: translate(1%, 1%); }
+    80% { transform: translate(1%, -1%); }
+    90% { transform: translate(-1%, -1%); }
+}
+
+.flicker-light {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(139, 0, 0, 0.1) 0%, transparent 50%);
+    animation: flicker 4s infinite;
+    z-index: -1;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 0.1; }
+    25% { opacity: 0.05; }
+    50% { opacity: 0.15; }
+    75% { opacity: 0.08; }
+}
+
+.container {
+    max-width: 800px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Sombra Sinistra */
+.sinister-shadow {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    margin: 0 auto 40px;
+    filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.5));
+}
+
+.shadow-body {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 280px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, transparent 100%);
+    border-radius: 50% 50% 0 0;
+    animation: shadowFloat 6s ease-in-out infinite;
+}
+
+@keyframes shadowFloat {
+    0%, 100% { 
+        transform: translateX(-50%) translateY(0px); 
+        filter: blur(2px);
+    }
+    50% { 
+        transform: translateX(-50%) translateY(-10px); 
+        filter: blur(3px);
+    }
+}
+
+.shadow-head {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 120px;
+    background: rgba(0, 0, 0, 0.95);
+    border-radius: 40% 40% 0 0;
+    animation: headTilt 8s ease-in-out infinite;
+}
+
+@keyframes headTilt {
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+    25% { transform: translateX(-50%) rotate(-2deg); }
+    75% { transform: translateX(-50%) rotate(2deg); }
+}
+
+.eye {
+    position: absolute;
+    width: 25px;
+    height: 35px;
+    background: #ff0000;
+    border-radius: 50%;
+    top: 40px;
+    animation: eyeBlink 4s infinite, eyeGlow 2s infinite alternate;
+}
+
+.left-eye {
+    left: 20px;
+}
+
+.right-eye {
+    right: 20px;
+}
+
+@keyframes eyeBlink {
+    0%, 45%, 55%, 100% { 
+        height: 35px; 
+        box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+    }
+    48%, 52% { 
+        height: 5px; 
+        box-shadow: 0 0 10px #ff0000;
+    }
+}
+
+@keyframes eyeGlow {
+    0% { box-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000; }
+    100% { box-shadow: 0 0 25px #ff0000, 0 0 50px #ff0000, 0 0 60px #ff0000; }
+}
+
+/* Título */
+.title {
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.title h1 {
+    font-size: 2.2rem;
+    color: #ff4444;
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+}
+
+.title h2 {
+    font-size: 1.5rem;
+    color: #ff6666;
+    letter-spacing: 2px;
+}
+
+/* Narração */
+.narration-container {
+    background: rgba(20, 0, 0, 0.8);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 20px 0;
+    position: relative;
+    min-height: 300px;
+    backdrop-filter: blur(10px);
+}
+
+.narration-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ff0000, #000000, #ff0000);
+    border-radius: 17px;
+    z-index: -1;
+    animation: borderGlow 3s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+}
+
+.narration {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #e0e0e0;
+    text-align: left;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background: #ff4444;
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Controles */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    background: linear-gradient(135deg, #8b0000, #600);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+    background: linear-gradient(135deg, #a00, #700);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+/* Efeitos de texto */
+.highlight {
+    color: #ff6b6b;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+.pain-text {
+    color: #ff4444;
+    font-style: italic;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .sinister-shadow {
+        width: 250px;
+        height: 350px;
+    }
+    
+    .shadow-body {
+        width: 150px;
+        height: 230px;
+    }
+    
+    .title h1 {
+        font-size: 1.8rem;
+    }
+    
+    .title h2 {
+        font-size: 1.3rem;
+    }
+    
+    .narration {
+        font-size: 1rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .control-btn {
+        width: 200px;
+    }
+}
+
+/* Efeitos de partículas */
+.particle {
+    position: fixed;
+    background: rgba(255, 0, 0, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+}

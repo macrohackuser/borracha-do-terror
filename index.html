@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sombra Sinistra - Almox Borrachas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-noise"></div>
+    <div class="flicker-light"></div>
+    
+    <div class="container">
+        <div class="sinister-shadow">
+            <div class="shadow-body"></div>
+            <div class="shadow-head">
+                <div class="eye left-eye"></div>
+                <div class="eye right-eye"></div>
+            </div>
+        </div>
+        
+        <div class="title">
+            <h1>Almox Borrachas - Capítulo 1</h1>
+            <h2>Doca 6 - Placa 5</h2>
+        </div>
+        
+        <div class="narration-container">
+            <div class="narration" id="narration">
+                <!-- O texto será inserido pelo JavaScript -->
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="playBtn" class="control-btn">▶ Iniciar Narração</button>
+            <button id="pauseBtn" class="control-btn">⏸ Pausar</button>
+            <button id="resetBtn" class="control-btn">↺ Reiniciar</button>
+        </div>
+    </div>
+
+    <audio id="ambientSound" loop>
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-strong-wind-weather-1217.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
